@@ -44,6 +44,28 @@ For example: `fix(display): correct the text position`.
 | `ci` | Automated checks |
 | `chore` | Maintenance |
 
+## Automated checks
+
+A job has the same name in every repository. A pull request shows only the ones
+that its repository uses:
+
+| Job | What it checks |
+| --- | --- |
+| `lint` | The files, without running the product: format, spelling, scripts, workflows |
+| `tests` | The tests that do not need the built product |
+| `build` | Makes the product and checks it. Variants are in parentheses: `build (2/4)` |
+| `changes` | Chooses what to run from the files you changed |
+| `check-commit-messages` | The commit messages and the branch name |
+| `pr-title` | The title of the pull request |
+| `ci-ok` | Green when the other jobs of the workflow are green, or skipped on purpose |
+
+A check that exists in a single repository keeps its own name, such as
+`firmware`. Forks also keep the job names of the original project.
+
+If you maintain a repository: the default branch requires some of these jobs by
+name. Renaming a required job blocks every pull request until the ruleset
+changes too.
+
 ## Language
 
 Issues and pull requests are welcome in English or French. In files and titles,
@@ -70,5 +92,11 @@ contribuer au dépôt source qu'il nomme.
    texte`.
 5. Attendre que les contrôles passent et répondre aux remarques. La pull request
    est ensuite fusionnée en un seul commit.
+
+Un même nom de contrôle a le même sens partout : `lint` lit les fichiers, `tests`
+lance les tests, `build` fabrique le produit, `changes` choisit ce qu'il faut
+lancer, `check-commit-messages` contrôle les messages de commit et le nom de la
+branche, `pr-title` contrôle le titre de la pull request, et `ci-ok` résume les
+autres.
 
 Les issues et les pull requests peuvent être écrites en français ou en anglais.
