@@ -1,0 +1,26 @@
+name: Bug / Problème
+description: Something does not work or is wrong. / Quelque chose ne marche pas ou est faux.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In English or French. For a security problem, do not write here: follow the security policy of the repository.
+        En français ou en anglais. Pour un problème de sécurité, ne pas écrire ici : suivre la politique de sécurité du dépôt.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happens? / Que se passe-t-il ?
+      description: And what did you expect? / Et qu'attendiez-vous ?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to see the problem? / Comment voir le problème ?
+      description: Steps, page address, program or error message. / Étapes, adresse de la page, programme ou message d'erreur.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Version of the project, of the board or of the browser, if useful. / Version du projet, de la carte ou du navigateur, si utile.
