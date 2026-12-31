@@ -60,11 +60,16 @@ that its repository uses:
 | `ci-ok` | Green when the other jobs of the workflow are green, or skipped on purpose |
 
 A check that exists in a single repository keeps its own name, such as
-`firmware`. Forks also keep the job names of the original project.
+`firmware`.
 
-If you maintain a repository: the default branch requires some of these jobs by
-name. Renaming a required job blocks every pull request until the ruleset
-changes too.
+The default branch of every repository with automated checks, forks included,
+requires the same three jobs: `ci-ok`, `check-commit-messages` and `pr-title`.
+`makecode-steami` also requires `site-ok`, which does for its website what
+`ci-ok` does for the rest.
+
+If you maintain a repository: renaming a required job blocks every pull request
+until the ruleset changes too. A new job only has to be added to the `needs` of
+`ci-ok`.
 
 ## Language
 
@@ -97,6 +102,7 @@ Un même nom de contrôle a le même sens partout : `lint` lit les fichiers, `te
 lance les tests, `build` fabrique le produit, `changes` choisit ce qu'il faut
 lancer, `check-commit-messages` contrôle les messages de commit et le nom de la
 branche, `pr-title` contrôle le titre de la pull request, et `ci-ok` résume les
-autres.
+autres. Les trois derniers sont exigés dans tous les dépôts qui ont des
+contrôles, forks compris.
 
 Les issues et les pull requests peuvent être écrites en français ou en anglais.
